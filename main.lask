@@ -9,7 +9,7 @@ lask_repo = "lask-task-runner/lask"
 type Asset = Record<name: String, digest: String | Null>
 
 // The sha256 of each asset of a lask release, by file name.
-internal digests(tag: String): Map<String> = do {
+internal digests(tag: String): Map<String, String> = do {
   out = $[#local] gh release view #{tag} --repo #{lask_repo} --json assets --jq '{assets: [.assets[] | {name, digest}]}'
   listed: Record<assets: Array<Asset>> = cast(from_json(out))
   from_entries(map(listed.assets, \(a: Asset) -> {key: a.name, value: sha256_of(a)}))
@@ -23,7 +23,7 @@ internal sha256_of(a: Asset): String = do {
   }
 }
 
-internal asset(sums: Map<String>, tag: String, target: String): String = do {
+internal asset(sums: Map<String, String>, tag: String, target: String): String = do {
   name = "lask-#{tag}-#{target}.tar.gz"
   case {
     !has_key(sums, name) -> fail(error(1, "#{tag} has no #{name}"))
