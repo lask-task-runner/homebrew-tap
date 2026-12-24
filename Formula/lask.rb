@@ -5,19 +5,23 @@ class Lask < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lask-task-runner/lask/releases/download/v0.24.0/lask-v0.24.0-macos-arm64.tar.gz"
-      sha256 "672bbf98990ab6c24334390b1d8a608270a9b0627a62c800b908793acfdf1d63"
+      url "https://github.com/lask-task-runner/lask/releases/download/v0.25.0/lask-v0.25.0-macos-arm64.tar.gz"
+      sha256 "90cabbb356f348f3194c37a85e1326c1a57f9b61cce4d9af1a648f9d0fbc4f83"
     end
     on_intel do
-      url "https://github.com/lask-task-runner/lask/releases/download/v0.24.0/lask-v0.24.0-macos-amd64.tar.gz"
-      sha256 "a75dba07591ca4928d25ad67497e24fc0c0fd29bed11a55247644b3b14583675"
+      url "https://github.com/lask-task-runner/lask/releases/download/v0.25.0/lask-v0.25.0-macos-amd64.tar.gz"
+      sha256 "6bf23903bc64669193163c96ad1dfb424aff28670ac5f62d7f56369f13802356"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/lask-task-runner/lask/releases/download/v0.24.0/lask-v0.24.0-linux-amd64.tar.gz"
-      sha256 "2a9e889ef9199ac261eba7addf6288927ebc9d3fd00fe718bf88616cd6247cdb"
+      url "https://github.com/lask-task-runner/lask/releases/download/v0.25.0/lask-v0.25.0-linux-amd64.tar.gz"
+      sha256 "538e6f9e8c3b23b483f12b2e8f87d2cd0750eaffc42245bfc904218d02467d2d"
+    end
+    on_arm do
+      url "https://github.com/lask-task-runner/lask/releases/download/v0.25.0/lask-v0.25.0-linux-arm64.tar.gz"
+      sha256 "83a6febd7e3711b5fbaa9390b6b913ac28aea86cc50e5ac6d34464562ecb6c42"
     end
   end
 
